@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Raid {
+  id           String        @id @default(uuid())
+  name         String
+  date         String
+  memo         String
+  channelId    String
+  messageId    String?
+  participants Participant[]
+}
+
+model Participant {
+  id               String  @id @default(uuid())
+  raidId           String
+  userId           String
+  userName         String
+  avatarUrl        String
+  preferredElement String?
+  playableElements String // JSON array or comma separated
+  raid             Raid    @relation(fields: [raidId], references: [id], onDelete: Cascade)
+}

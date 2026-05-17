@@ -1,0 +1,13 @@
+{
+  "name": "gbf-raid-invite",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "bot",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  }
+}

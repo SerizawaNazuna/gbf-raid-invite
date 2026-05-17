@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0f172a;
+  --panel-bg: rgba(30, 41, 59, 0.7);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --fire-bg: rgba(239, 68, 68, 0.2);
+  --fire-border: #ef4444;
+  --water-bg: rgba(59, 130, 246, 0.2);
+  --water-border: #3b82f6;
+  --earth-bg: rgba(217, 119, 6, 0.2);
+  --earth-border: #d97706;
+  --wind-bg: rgba(16, 185, 129, 0.2);
+  --wind-border: #10b981;
+  --light-bg: rgba(245, 158, 11, 0.2);
+  --light-border: #f59e0b;
+  --dark-bg: rgba(139, 92, 246, 0.2);
+  --dark-border: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.element-slot {
+  min-height: 200px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.element-slot.is-over {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.element-slot.is-highlighted {
+  box-shadow: 0 0 15px var(--slot-color);
+  animation: pulse-highlight 2s infinite;
+  border-color: var(--slot-color);
+}
+
+@keyframes pulse-highlight {
+  0% { box-shadow: 0 0 10px var(--slot-color); opacity: 0.9; }
+  50% { box-shadow: 0 0 25px var(--slot-color); opacity: 1; }
+  100% { box-shadow: 0 0 10px var(--slot-color); opacity: 0.9; }
+}
+
+.element-slot::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+}
+
+.element-slot[data-element="fire"] { background: var(--fire-bg); --slot-color: var(--fire-border); }
+.element-slot[data-element="fire"]::before { background: var(--fire-border); }
+
+.element-slot[data-element="water"] { background: var(--water-bg); --slot-color: var(--water-border); }
+.element-slot[data-element="water"]::before { background: var(--water-border); }
+
+.element-slot[data-element="earth"] { background: var(--earth-bg); --slot-color: var(--earth-border); }
+.element-slot[data-element="earth"]::before { background: var(--earth-border); }
+
+.element-slot[data-element="wind"] { background: var(--wind-bg); --slot-color: var(--wind-border); }
+.element-slot[data-element="wind"]::before { background: var(--wind-border); }
+
+.element-slot[data-element="light"] { background: var(--light-bg); --slot-color: var(--light-border); }
+.element-slot[data-element="light"]::before { background: var(--light-border); }
+
+.element-slot[data-element="dark"] { background: var(--dark-bg); --slot-color: var(--dark-border); }
+.element-slot[data-element="dark"]::before { background: var(--dark-border); }
+
+.slot-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.pool-area {
+  min-height: 150px;
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.participant-card {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: grab;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.participant-card:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.participant-card.is-dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+  transform: scale(1.1);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+}
+
+/* Tooltip */
+.tooltip-content {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 20;
+}
+
+.participant-card:hover .tooltip-content {
+  opacity: 1;
+  visibility: visible;
+  bottom: 120%;
+}
+
+.tooltip-name {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: #fff;
+}
+
+.tooltip-elements {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
