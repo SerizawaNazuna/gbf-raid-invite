@@ -1,12 +1,11 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { RaidBoard } from './pages/RaidBoard';
+import { RaidBoardContainer } from './pages/index';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/raid/:id" element={<RaidBoard />} />
+        <Route path="/raid/:id" element={<RaidBoardContainer />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
