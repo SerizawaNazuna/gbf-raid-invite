@@ -26,7 +26,8 @@ export const ParticipantIcon: React.FC<ParticipantIconProps> = ({ participant })
 
   const style = {
     transform: CSS.Translate.toString(transform),
-    backgroundImage: `url(${participant.avatarUrl})`
+    backgroundImage: `url(${participant.avatarUrl})`,
+    zIndex: isDragging ? 1 : 0
   };
 
   const playElements = JSON.parse(participant.playableElements) as string[];
