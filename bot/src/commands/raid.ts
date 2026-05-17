@@ -5,10 +5,9 @@ export const data = new SlashCommandBuilder()
   .setDescription('新しいマルチバトルの募集を作成します');
 
 const RAIDS = [
-  { label: 'スーパーアルティメットバハムート', value: 'スパバハ' },
-  { label: '天元たる多神教', value: '天元' },
-  { label: 'ルシファー・ゼロ', value: 'ルシゼロ' },
-  { label: '極致の証（その他）', value: 'その他' }
+  { label: 'ヴェルサシア', value: 'ヴェルサシア' },
+  { label: '天元', value: '天元' },
+  { label: 'ルシゼロ', value: 'ルシゼロ' },
 ];
 
 export async function execute(interaction: ChatInputCommandInteraction) {
