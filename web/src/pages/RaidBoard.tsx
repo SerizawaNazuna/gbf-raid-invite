@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState } from 'react';
 import { DndContext, type DragEndEvent, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import type { Raid, ElementType } from '../types';
 import { ElementSlot } from '../components/ElementSlot';
@@ -15,38 +14,16 @@ const ELEMENTS: { key: ElementType; label: string }[] = [
   { key: 'dark', label: '闇属性' },
 ];
 
-export const RaidBoardContainer: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const [raid, setRaid] = useState<Raid | null>(null);
-  const [loading, setLoading] = useState(true);
+function computeAssignments(raid: Raid): Record<string, ElementType | null> {
+  return raid.participants.reduce((acc, p) => {
+    acc[p.id] = p.preferredElement as ElementType || null;
+    return acc;
+  }, {} as Record<string, ElementType | null>);
+}
 
-  useEffect(() => {
-    fetch(`http://localhost:3001/api/raids/${id}`)
-      .then(res => res.json())
-      .then((data: Raid) => {
-        setRaid(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
-  }, [id]);
-
-  if (loading) {
-    return <div className="container"><p>Loading...</p></div>;
-  }
-
-  if (!raid) {
-    return <div className="container"><p>Raid not found</p></div>;
-  }
-
-  return <RaidBoard initialRaid={raid} />;
-};
-
-export const RaidBoard: React.FC<{ initialRaid: Raid }> = ({ initialRaid }) => {
-  const [raid, setRaid] = useState<Raid>(initialRaid);
-  const [assignments, setAssignments] = useState<Record<string, string | null>>({});
+export const RaidBoard: React.FC<{ raid: Raid }> = ({ raid }) => {
+  // ID, Element
+  const [assignments, setAssignments] = useState<Record<string, ElementType | null>>(computeAssignments(raid));
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -57,15 +34,6 @@ export const RaidBoard: React.FC<{ initialRaid: Raid }> = ({ initialRaid }) => {
   );
 
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
-
-  useEffect(() => {
-    setRaid(initialRaid);
-    const initialAssignments: Record<string, string | null> = {};
-    initialRaid.participants.forEach(p => {
-      initialAssignments[p.id] = p.preferredElement || null;
-    });
-    setAssignments(initialAssignments);
-  }, [initialRaid]);
 
   const handleDragStart = (event: any) => {
     setActiveDragId(event.active.id as string);
@@ -116,8 +84,8 @@ export const RaidBoard: React.FC<{ initialRaid: Raid }> = ({ initialRaid }) => {
         {raid.memo && <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>{raid.memo}</p>}
       </div>
 
-      <DndContext 
-        sensors={sensors} 
+      <DndContext
+        sensors={sensors}
         onDragStart={handleDragStart}
         onDragCancel={handleDragCancel}
         onDragEnd={handleDragEnd}
@@ -125,15 +93,14 @@ export const RaidBoard: React.FC<{ initialRaid: Raid }> = ({ initialRaid }) => {
         <div className="board">
           <div className="elements-grid">
             {ELEMENTS.map(el => {
-              const isHighlight = activeParticipant 
-                ? activePlayElements.includes(el.key) || activeParticipant.preferredElement === el.key
-                : false;
-                
+              const isHighlight = activeParticipant
+                && (activePlayElements.includes(el.key) || activeParticipant.preferredElement === el.key);
+
               return (
-                <ElementSlot 
-                  key={el.key} 
-                  element={el.key} 
-                  label={el.label} 
+                <ElementSlot
+                  key={el.key}
+                  element={el.key}
+                  label={el.label}
                   isHighlighted={isHighlight}
                 >
                   {getParticipantsForSlot(el.key).map(p => (

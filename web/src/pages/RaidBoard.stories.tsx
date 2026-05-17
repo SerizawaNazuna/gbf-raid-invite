@@ -26,7 +26,7 @@ const baseRaid: Raid = {
 
 export const Empty: Story = {
   args: {
-    initialRaid: {
+    raid: {
       ...baseRaid,
       participants: []
     }
@@ -35,7 +35,7 @@ export const Empty: Story = {
 
 export const FullAssigned: Story = {
   args: {
-    initialRaid: {
+    raid: {
       ...baseRaid,
       participants: [
         {
@@ -75,7 +75,7 @@ export const FullAssigned: Story = {
 
 export const MixedUnassigned: Story = {
   args: {
-    initialRaid: {
+    raid: {
       ...baseRaid,
       participants: [
         {
